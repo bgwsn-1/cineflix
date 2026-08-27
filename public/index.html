@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineFlix - Nonton Film & Serial Streaming Gratis Sub Indo</title>
+  <meta name="description" content="Streaming film dan serial terbaru sub Indo gratis kualitas HD. Tonton ribuan koleksi film aksi, horor, komedi, drama di CineFlix.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="netflix-body">
+  <!-- Netflix Sticky Navbar -->
+  <header class="netflix-nav" id="netflix-nav">
+    <div class="nav-left">
+      <a href="#" class="netflix-brand" id="brand-logo">
+        <span class="brand-text">CINEFLIX</span>
+      </a>
+      <nav class="nav-menu">
+        <button class="nav-item active" id="nav-home" data-tab="home">Home</button>
+        <button class="nav-item" id="nav-latest" data-tab="latest">Film Terbaru</button>
+        <button class="nav-item" id="nav-popular" data-tab="popular">Populer & Trending</button>
+        <button class="nav-item" id="nav-action" data-tab="action">Aksi</button>
+        <button class="nav-item" id="nav-horror" data-tab="horror">Horor</button>
+        <button class="nav-item" id="nav-comedy" data-tab="comedy">Komedi</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <!-- Search Bar -->
+      <div class="netflix-search" id="netflix-search">
+        <button class="search-trigger-btn" id="search-trigger" aria-label="Buka Pencarian">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <input type="text" id="netflix-search-input" placeholder="Judul, genre, atau aktor..." autocomplete="off">
+        <button class="search-close-btn hidden" id="search-close">&times;</button>
+      </div>
+
+      <!-- Notification Bell -->
+      <div class="nav-icon-btn notification-bell">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="notification-badge">3</span>
+      </div>
+
+      <!-- Profile Avatar -->
+      <div class="profile-avatar" title="Akun CineFlix">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile Avatar">
+      </div>
+    </div>
+  </header>
+
+  <!-- Netflix Billboard Hero Banner -->
+  <section class="billboard-hero" id="billboard-hero">
+    <div class="billboard-backdrop" id="billboard-backdrop"></div>
+    <div class="billboard-vignette"></div>
+    <div class="billboard-bottom-fade"></div>
+
+    <div class="billboard-content">
+      <div class="billboard-series-badge">
+        <span class="n-logo">N</span>
+        <span class="film-tag">FILM UNGGULAN</span>
+      </div>
+      <h1 class="billboard-title" id="billboard-title">Memuat Film Pilihan...</h1>
+      
+      <div class="billboard-meta" id="billboard-meta">
+        <span class="match-score">98% Cocok</span>
+        <span class="meta-year" id="billboard-year">2026</span>
+        <span class="meta-badge" id="billboard-rating">17+</span>
+        <span class="meta-badge-hd">HD</span>
+        <span class="meta-duration" id="billboard-duration">2j 15m</span>
+      </div>
+
+      <p class="billboard-synopsis" id="billboard-synopsis">
+        Nikmati pengalaman menonton film layar lebar terbaik sub Indo dengan visual jernih resolusi tinggi, audio imersif, dan ragam pilihan server pemutar video.
+      </p>
+
+      <div class="billboard-buttons">
+        <button class="btn-netflix-play" id="billboard-play-btn">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Putar
+        </button>
+        <button class="btn-netflix-info" id="billboard-info-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Selengkapnya
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Rows View (Netflix Home) -->
+  <main class="netflix-content" id="main-rows-container">
+    <!-- Row 1: Rilis Terbaru -->
+    <section class="netflix-row" id="row-latest-section">
+      <div class="row-header">
+        <h2 class="row-title">Rilis Terbaru di CineFlix <span class="see-all">&gt;</span></h2>
+      </div>
+      <div class="row-slider-wrapper">
+        <button class="slider-arrow arrow-left" onclick="scrollRow('row-latest', -1)">&#10094;</button>
+        <div class="row-cards-container" id="row-latest">
+          <!-- Populated by JS -->
+        </div>
+        <button class="slider-arrow arrow-right" onclick="scrollRow('row-latest', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 2: Populer & Trending -->
+    <section class="netflix-row" id="row-popular-section">
+      <div class="row-header">
+        <h2 class="row-title">Paling Populer & Trending Minggu Ini <span class="see-all">&gt;</span></h2>
+      </div>
+      <div class="row-slider-wrapper">
+        <button class="slider-arrow arrow-left" onclick="scrollRow('row-popular', -1)">&#10094;</button>
+        <div class="row-cards-container" id="row-popular">
+          <!-- Populated by JS -->
+        </div>
+        <button class="slider-arrow arrow-right" onclick="scrollRow('row-popular', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 3: Aksi & Petualangan -->
+    <section class="netflix-row" id="row-action-section">
+      <div class="row-header">
+        <h2 class="row-title">Film Aksi & Petualangan Penuh Adrenalin <span class="see-all">&gt;</span></h2>
+      </div>
+      <div class="row-slider-wrapper">
+        <button class="slider-arrow arrow-left" onclick="scrollRow('row-action', -1)">&#10094;</button>
+        <div class="row-cards-container" id="row-action">
+          <!-- Populated by JS -->
+        </div>
+        <button class="slider-arrow arrow-right" onclick="scrollRow('row-action', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 4: Horor & Misteri -->
+    <section class="netflix-row" id="row-horror-section">
+      <div class="row-header">
+        <h2 class="row-title">Film Horor & Misteri Menegangkan <span class="see-all">&gt;</span></h2>
+      </div>
+      <div class="row-slider-wrapper">
+        <button class="slider-arrow arrow-left" onclick="scrollRow('row-horror', -1)">&#10094;</button>
+        <div class="row-cards-container" id="row-horror">
+          <!-- Populated by JS -->
+        </div>
+        <button class="slider-arrow arrow-right" onclick="scrollRow('row-horror', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 5: Komedi -->
+    <section class="netflix-row" id="row-comedy-section">
+      <div class="row-header">
+        <h2 class="row-title">Film Komedi Seru & Menggelitik <span class="see-all">&gt;</span></h2>
+      </div>
+      <div class="row-slider-wrapper">
+        <button class="slider-arrow arrow-left" onclick="scrollRow('row-comedy', -1)">&#10094;</button>
+        <div class="row-cards-container" id="row-comedy">
+          <!-- Populated by JS -->
+        </div>
+        <button class="slider-arrow arrow-right" onclick="scrollRow('row-comedy', 1)">&#10095;</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Search Results / Category Grid (Toggled when Searching or selecting Genre page) -->
+  <section class="netflix-grid-section hidden" id="grid-view-section">
+    <div class="grid-header">
+      <h2 class="grid-title" id="grid-title">Hasil Pencarian</h2>
+      <button class="btn-back-home" id="btn-back-home">&larr; Kembali ke Beranda</button>
+    </div>
+    <div class="netflix-movie-grid" id="grid-view-container">
+      <!-- Grid items populated by JS -->
+    </div>
+  </section>
+
+  <!-- Netflix Detail & Video Player Modal -->
+  <div class="netflix-modal-overlay hidden" id="player-modal">
+    <div class="netflix-modal-box">
+      <button class="modal-circle-close" id="modal-close-btn">&times;</button>
+      
+      <!-- Video Player View / Trailer Banner -->
+      <div class="modal-hero-player">
+        <div class="iframe-container" id="iframe-container">
+          <div class="netflix-player-loader" id="player-loader">
+            <div class="netflix-spinner"></div>
+            <span>Memuat Pemutar Video CineFlix...</span>
+          </div>
+          <iframe id="video-iframe" src="" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls & Server Selector -->
+      <div class="modal-control-panel">
+        <div class="control-left">
+          <span class="control-label">PILIH SERVER:</span>
+          <div class="server-pill-group" id="server-buttons">
+            <!-- Server buttons populated by JS -->
+          </div>
+        </div>
+
+        <div class="control-right">
+          <a id="direct-player-btn" class="btn-netflix-action" target="_blank" href="#" title="Buka player di tab atau popup baru">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Buka Tab Baru
+          </a>
+          <a id="modal-download-btn" class="btn-netflix-action" target="_blank" href="#">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download
+          </a>
+          <a id="modal-trailer-btn" class="btn-netflix-action" target="_blank" href="#">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+            Trailer
+          </a>
+        </div>
+      </div>
+
+      <!-- Modal Body (Two-Column Netflix Layout) -->
+      <div class="netflix-modal-body">
+        <div class="modal-body-left">
+          <div class="modal-match-meta">
+            <span class="green-match" id="modal-match">99% Cocok</span>
+            <span class="year-val" id="modal-release-year">2026</span>
+            <span class="age-badge" id="modal-age">17+</span>
+            <span class="hd-badge">Ultra HD 4K</span>
+          </div>
+
+          <h2 class="modal-film-title" id="modal-title">-</h2>
+          <p class="modal-film-synopsis" id="modal-synopsis">-</p>
+        </div>
+
+        <div class="modal-body-right">
+          <div class="metadata-row">
+            <span class="meta-label">Pemeran:</span>
+            <span class="meta-value" id="modal-cast">-</span>
+          </div>
+          <div class="metadata-row">
+            <span class="meta-label">Sutradara:</span>
+            <span class="meta-value" id="modal-director">-</span>
+          </div>
+          <div class="metadata-row">
+            <span class="meta-label">Genre:</span>
+            <span class="meta-value" id="modal-genres">-</span>
+          </div>
+          <div class="metadata-row">
+            <span class="meta-label">Negara:</span>
+            <span class="meta-value" id="modal-country">-</span>
+          </div>
+          <div class="metadata-row">
+            <span class="meta-label">Subtitle:</span>
+            <span class="meta-value" id="modal-subtitle">-</span>
+          </div>
+          <div class="metadata-row">
+            <span class="meta-label">IMDb Rating:</span>
+            <span class="meta-value" id="modal-imdb" style="color: #ffb703; font-weight: 700;">★ -</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Netflix Footer -->
+  <footer class="netflix-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">CINEFLIX</span>
+        <p class="footer-desc">Platform streaming film terlengkap dan gratis dengan pengalaman antarmuka ala Netflix. Data disinkronkan secara real-time dari katalog LK21.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Tanya Jawab (FAQ)</a>
+        <a href="#">Pusat Bantuan</a>
+        <a href="#">Ketentuan Penggunaan</a>
+        <a href="#">Kebijakan Privasi</a>
+      </div>
+      <p class="copyright">© 2026 CineFlix Inc. Hanya untuk tujuan edukasi & portofolio scraper.</p>
+    </div>
+  <!-- Netflix Interactive Toast Notification -->
+  <div class="netflix-toast" id="netflix-toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
