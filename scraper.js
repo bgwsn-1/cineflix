@@ -320,6 +320,10 @@ export class LK21Scraper {
       trailerUrl,
     };
   }
+
+  async getStreamUrl(slug) {
+    return await this.getDetails(slug);
+  }
 }
 
 export default LK21Scraper;

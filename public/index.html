@@ -3,283 +3,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CineFlix - Nonton Film & Serial Streaming Gratis Sub Indo</title>
-  <meta name="description" content="Streaming film dan serial terbaru sub Indo gratis kualitas HD. Tonton ribuan koleksi film aksi, horor, komedi, drama di CineFlix.">
+  <title>SOBATFILM & ANIME - Nonton Film Box Office & Anime Sub Indo Gratis HD</title>
+  <meta name="description" content="Platform streaming film, serial TV, dan anime subtitle Indonesia terlengkap dan terupdate gratis dengan kualitas HD di SOBATFILM.">
+  
+  <!-- Plus Jakarta Sans Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="netflix-body">
-  <!-- Netflix Sticky Navbar -->
-  <header class="netflix-nav" id="netflix-nav">
-    <div class="nav-left">
-      <a href="#" class="netflix-brand" id="brand-logo">
-        <span class="brand-text">CINEFLIX</span>
-      </a>
-      <nav class="nav-menu">
-        <button class="nav-item active" id="nav-home" data-tab="home">Home</button>
-        <button class="nav-item" id="nav-latest" data-tab="latest">Film Terbaru</button>
-        <button class="nav-item" id="nav-popular" data-tab="popular">Populer & Trending</button>
-        <button class="nav-item" id="nav-action" data-tab="action">Aksi</button>
-        <button class="nav-item" id="nav-horror" data-tab="horror">Horor</button>
-        <button class="nav-item" id="nav-comedy" data-tab="comedy">Komedi</button>
-      </nav>
-    </div>
+<body class="idlix-body">
+  <!-- SOBATFILM & ANIME Modern Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <!-- Brand Logo -->
+        <a href="#" class="idlix-logo" id="brand-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SOBAT<span class="logo-subtext">FILM</span></span>
+          <span class="logo-badge">+ANIME</span>
+        </a>
 
-    <div class="nav-right">
-      <!-- Search Bar -->
-      <div class="netflix-search" id="netflix-search">
-        <button class="search-trigger-btn" id="search-trigger" aria-label="Buka Pencarian">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <!-- Desktop Navigation -->
+          <nav class="desktop-nav">
+            <button class="nav-link active" data-tab="home" id="nav-home">Beranda</button>
+            <button class="nav-link" data-tab="movies" id="nav-movies">🎬 Film</button>
+            <button class="nav-link" data-tab="series" id="nav-series">📺 Series & Drama</button>
+            <button class="nav-link" data-tab="anime" id="nav-anime">⚡ Anime</button>
+            <button class="nav-link" data-tab="popular" id="nav-popular">Trending</button>
+            <button class="nav-link nav-shuffle-link" id="nav-shuffle" type="button" title="Pilihkan tontonan acak">
+              <span class="dice-icon">🎲</span> Acak Nonton
+            </button>
+          </nav>
+      </div>
+
+      <div class="header-right">
+        <!-- Search Box -->
+        <div class="idlix-search-wrapper" id="search-wrapper">
+          <button class="search-icon-btn" id="search-trigger" aria-label="Buka Pencarian">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input type="text" id="idlix-search-input" placeholder="Cari film atau anime (One Piece, Bleach, Avatar)..." autocomplete="off">
+          <button class="search-clear-btn hidden" id="search-close">&times;</button>
+        </div>
+
+        <!-- Watchlist Indicator -->
+        <button class="header-action-btn" id="header-watchlist-btn" title="Daftar Tontonan">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
+          <span class="action-count" id="watchlist-count">0</span>
         </button>
-        <input type="text" id="netflix-search-input" placeholder="Judul, genre, atau aktor..." autocomplete="off">
-        <button class="search-close-btn hidden" id="search-close">&times;</button>
-      </div>
 
-      <!-- Notification Bell -->
-      <div class="nav-icon-btn notification-bell">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-        <span class="notification-badge">3</span>
-      </div>
-
-      <!-- Profile Avatar -->
-      <div class="profile-avatar" title="Akun CineFlix">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile Avatar">
+        <!-- User Profile Avatar -->
+        <div class="user-avatar" title="Akun Pengguna">
+          <img src="https://api.dicebear.com/7.x/bottts/svg?seed=SobatAll" alt="Avatar">
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Netflix Billboard Hero Banner -->
-  <section class="billboard-hero" id="billboard-hero">
-    <div class="billboard-backdrop" id="billboard-backdrop"></div>
-    <div class="billboard-vignette"></div>
-    <div class="billboard-bottom-fade"></div>
+  <!-- Cinematic Hero Billboard -->
+  <section class="idlix-hero" id="idlix-hero">
+    <div class="hero-backdrop" id="hero-backdrop"></div>
+    <div class="hero-gradient-overlay"></div>
+    <div class="hero-bottom-fade"></div>
 
-    <div class="billboard-content">
-      <div class="billboard-series-badge">
-        <span class="n-logo">N</span>
-        <span class="film-tag">FILM UNGGULAN</span>
-      </div>
-      <h1 class="billboard-title" id="billboard-title">Memuat Film Pilihan...</h1>
-      
-      <div class="billboard-meta" id="billboard-meta">
-        <span class="match-score">98% Cocok</span>
-        <span class="meta-year" id="billboard-year">2026</span>
-        <span class="meta-badge" id="billboard-rating">17+</span>
-        <span class="meta-badge-hd">HD</span>
-        <span class="meta-duration" id="billboard-duration">2j 15m</span>
+    <div class="hero-content">
+      <div class="hero-trending-tag">
+        <span class="fire-icon">🔥</span>
+        <span>SOROTAN PILIHAN HARI INI</span>
       </div>
 
-      <p class="billboard-synopsis" id="billboard-synopsis">
-        Nikmati pengalaman menonton film layar lebar terbaik sub Indo dengan visual jernih resolusi tinggi, audio imersif, dan ragam pilihan server pemutar video.
+      <h1 class="hero-title" id="hero-title">Memuat Pilihan Tayangan...</h1>
+
+      <div class="hero-meta-row" id="hero-meta">
+        <span class="badge-imdb" id="hero-imdb">★ 8.5</span>
+        <span class="badge-quality" id="hero-quality">HD 1080p</span>
+        <span class="meta-item" id="hero-year">2026</span>
+        <span class="meta-item" id="hero-duration">Sub Indo</span>
+        <span class="meta-match">99% Cocok</span>
+      </div>
+
+      <p class="hero-synopsis" id="hero-synopsis">
+        Nikmati ribuan film bioskop box office dan serial anime terbaru dengan subtitle Indonesia berkualitas HD, pemutar video super cepat tanpa lag, hanya di SOBATFILM & ANIME.
       </p>
 
-      <div class="billboard-buttons">
-        <button class="btn-netflix-play" id="billboard-play-btn">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          Putar
+      <div class="hero-actions">
+        <button class="btn-idlix-primary" id="hero-play-btn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Nonton Sekarang
         </button>
-        <button class="btn-netflix-info" id="billboard-info-btn">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          Selengkapnya
+        <button class="btn-idlix-secondary" id="hero-info-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Info Lengkap
+        </button>
+        <button class="btn-idlix-shuffle" id="hero-shuffle-btn" type="button">
+          <span class="dice-spin">🎲</span>
+          Acak Tontonan
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Main Rows View (Netflix Home) -->
-  <main class="netflix-content" id="main-rows-container">
-    <!-- Row 1: Rilis Terbaru -->
-    <section class="netflix-row" id="row-latest-section">
-      <div class="row-header">
-        <h2 class="row-title">Rilis Terbaru di CineFlix <span class="see-all">&gt;</span></h2>
-      </div>
-      <div class="row-slider-wrapper">
-        <button class="slider-arrow arrow-left" onclick="scrollRow('row-latest', -1)">&#10094;</button>
-        <div class="row-cards-container" id="row-latest">
-          <!-- Populated by JS -->
+  <!-- Main Content Sliders (Unified Rows) -->
+  <main class="idlix-main" id="main-rows-container">
+    <!-- Row 1: Trending Movies & Anime -->
+    <section class="section-row" id="row-popular-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar"></span>
+          <h2>Trending Now (Film Populer)</h2>
         </div>
-        <button class="slider-arrow arrow-right" onclick="scrollRow('row-latest', 1)">&#10095;</button>
+        <span class="section-more-link" onclick="loadCategoryGrid('Film Populer & Trending', '/api/movies/popular?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-popular', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-popular"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-popular', 1)">&#10095;</button>
       </div>
     </section>
 
-    <!-- Row 2: Populer & Trending -->
-    <section class="netflix-row" id="row-popular-section">
-      <div class="row-header">
-        <h2 class="row-title">Paling Populer & Trending Minggu Ini <span class="see-all">&gt;</span></h2>
-      </div>
-      <div class="row-slider-wrapper">
-        <button class="slider-arrow arrow-left" onclick="scrollRow('row-popular', -1)">&#10094;</button>
-        <div class="row-cards-container" id="row-popular">
-          <!-- Populated by JS -->
+    <!-- Row 2: Series & Drama Terbaru (NontonDrama) -->
+    <section class="section-row" id="row-series-latest-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar accent-emerald"></span>
+          <h2>📺 Series & Drama Terbaru</h2>
+          <span class="live-pulse-badge">● Episode Baru</span>
         </div>
-        <button class="slider-arrow arrow-right" onclick="scrollRow('row-popular', 1)">&#10095;</button>
+        <span class="section-more-link" onclick="loadSeriesGrid('📺 Series & Drama Terbaru', '/api/series/latest?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-series-latest', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-series-latest"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-series-latest', 1)">&#10095;</button>
       </div>
     </section>
 
-    <!-- Row 3: Aksi & Petualangan -->
-    <section class="netflix-row" id="row-action-section">
-      <div class="row-header">
-        <h2 class="row-title">Film Aksi & Petualangan Penuh Adrenalin <span class="see-all">&gt;</span></h2>
-      </div>
-      <div class="row-slider-wrapper">
-        <button class="slider-arrow arrow-left" onclick="scrollRow('row-action', -1)">&#10094;</button>
-        <div class="row-cards-container" id="row-action">
-          <!-- Populated by JS -->
+    <!-- Row 3: Episode Anime Terbaru (Samehadaku) -->
+    <section class="section-row" id="row-anime-latest-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar accent-cyan"></span>
+          <h2>⚡ Episode Anime Terbaru (Sub Indo)</h2>
+          <span class="live-pulse-badge">● Rilis Hari Ini</span>
         </div>
-        <button class="slider-arrow arrow-right" onclick="scrollRow('row-action', 1)">&#10095;</button>
+        <span class="section-more-link" onclick="loadAnimeGrid('Semua Episode Anime Terbaru', '/api/anime/latest?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-anime-latest', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-anime-latest"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-anime-latest', 1)">&#10095;</button>
       </div>
     </section>
 
-    <!-- Row 4: Horor & Misteri -->
-    <section class="netflix-row" id="row-horror-section">
-      <div class="row-header">
-        <h2 class="row-title">Film Horor & Misteri Menegangkan <span class="see-all">&gt;</span></h2>
-      </div>
-      <div class="row-slider-wrapper">
-        <button class="slider-arrow arrow-left" onclick="scrollRow('row-horror', -1)">&#10094;</button>
-        <div class="row-cards-container" id="row-horror">
-          <!-- Populated by JS -->
+    <!-- Row 4: Film Rilis Terbaru (LK21) -->
+    <section class="section-row" id="row-latest-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar"></span>
+          <h2>🎬 Film Rilis Terbaru</h2>
         </div>
-        <button class="slider-arrow arrow-right" onclick="scrollRow('row-horror', 1)">&#10095;</button>
+        <span class="section-more-link" onclick="loadCategoryGrid('Film Rilis Terbaru', '/api/movies/latest?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-latest', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-latest"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-latest', 1)">&#10095;</button>
       </div>
     </section>
 
-    <!-- Row 5: Komedi -->
-    <section class="netflix-row" id="row-comedy-section">
-      <div class="row-header">
-        <h2 class="row-title">Film Komedi Seru & Menggelitik <span class="see-all">&gt;</span></h2>
-      </div>
-      <div class="row-slider-wrapper">
-        <button class="slider-arrow arrow-left" onclick="scrollRow('row-comedy', -1)">&#10094;</button>
-        <div class="row-cards-container" id="row-comedy">
-          <!-- Populated by JS -->
+    <!-- Row 5: Drama & Series Populer (Drakor & West) -->
+    <section class="section-row" id="row-series-popular-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar accent-emerald"></span>
+          <h2>🌟 Drama & TV Series Populer</h2>
         </div>
-        <button class="slider-arrow arrow-right" onclick="scrollRow('row-comedy', 1)">&#10095;</button>
+        <span class="section-more-link" onclick="loadSeriesGrid('🌟 Drama & TV Series Populer', '/api/series/popular?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-series-popular', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-series-popular"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-series-popular', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 6: Anime Populer & Trending (Samehadaku) -->
+    <section class="section-row" id="row-anime-popular-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar accent-purple"></span>
+          <h2>🌟 Anime Populer & Trending</h2>
+        </div>
+        <span class="section-more-link" onclick="loadAnimeGrid('🌟 Katalog Serial Anime Populer', '/api/anime/series?page=1&order=popular')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-anime-popular', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-anime-popular"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-anime-popular', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Row 5: Film Rating Tertinggi -->
+    <section class="section-row" id="row-top-section">
+      <div class="section-header">
+        <div class="section-header-title">
+          <span class="header-accent-bar"></span>
+          <h2>🏆 Film Rating Tertinggi (Top Rated)</h2>
+        </div>
+        <span class="section-more-link" onclick="loadCategoryGrid('Film Rating Tertinggi', '/api/movies/top-rated?page=1')">Lihat Semua &rsaquo;</span>
+      </div>
+      <div class="slider-wrapper">
+        <button class="nav-arrow arrow-prev" onclick="scrollRow('row-top', -1)">&#10094;</button>
+        <div class="cards-carousel" id="row-top"></div>
+        <button class="nav-arrow arrow-next" onclick="scrollRow('row-top', 1)">&#10095;</button>
       </div>
     </section>
   </main>
 
-  <!-- Search Results / Category Grid (Toggled when Searching or selecting Genre page) -->
-  <section class="netflix-grid-section hidden" id="grid-view-section">
-    <div class="grid-header">
-      <h2 class="grid-title" id="grid-title">Hasil Pencarian</h2>
+  <!-- Grid View (Searching, Categories, Watchlist) -->
+  <section class="idlix-grid-section hidden" id="grid-view-section">
+    <div class="grid-header-bar">
+      <div class="section-header-title">
+        <span class="header-accent-bar"></span>
+        <h2 id="grid-title">Katalog Tayangan</h2>
+      </div>
       <button class="btn-back-home" id="btn-back-home">&larr; Kembali ke Beranda</button>
     </div>
-    <div class="netflix-movie-grid" id="grid-view-container">
-      <!-- Grid items populated by JS -->
-    </div>
+    <div class="idlix-cards-grid" id="grid-view-container"></div>
   </section>
 
-  <!-- Netflix Detail & Video Player Modal -->
-  <div class="netflix-modal-overlay hidden" id="player-modal">
-    <div class="netflix-modal-box">
-      <button class="modal-circle-close" id="modal-close-btn">&times;</button>
-      
-      <!-- Video Player View / Trailer Banner -->
-      <div class="modal-hero-player">
-        <div class="iframe-container" id="iframe-container">
-          <div class="netflix-player-loader" id="player-loader">
-            <div class="netflix-spinner"></div>
-            <span>Memuat Pemutar Video CineFlix...</span>
+  <!-- Universal Player & Details Modal (Supports Both Movie & Anime) -->
+  <div class="idlix-modal-overlay hidden" id="player-modal">
+    <div class="idlix-modal-card">
+      <button class="modal-close-round" id="modal-close-btn" title="Tutup Modal">&times;</button>
+
+      <!-- Video Player Wrapper -->
+      <div class="modal-player-wrapper">
+        <div class="iframe-box" id="iframe-container">
+          <div class="player-loading-spinner" id="player-loader">
+            <div class="idlix-spinner"></div>
+            <span id="player-loader-text">Memuat Pemutar Video...</span>
           </div>
           <iframe id="video-iframe" src="" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
         </div>
       </div>
 
-      <!-- Quick Action Controls & Server Selector -->
-      <div class="modal-control-panel">
-        <div class="control-left">
-          <span class="control-label">PILIH SERVER:</span>
-          <div class="server-pill-group" id="server-buttons">
-            <!-- Server buttons populated by JS -->
-          </div>
+      <!-- Server & Action Bar -->
+      <div class="modal-action-bar">
+        <div class="server-selection-group">
+          <span class="server-title-tag">PILIH SERVER:</span>
+          <div class="server-buttons-container" id="server-buttons"></div>
         </div>
 
-        <div class="control-right">
-          <a id="direct-player-btn" class="btn-netflix-action" target="_blank" href="#" title="Buka player di tab atau popup baru">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <div class="external-actions" id="modal-actions-right">
+          <a id="direct-player-btn" class="btn-modal-action" target="_blank" href="#" title="Buka player di tab baru">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             Buka Tab Baru
           </a>
-          <a id="modal-download-btn" class="btn-netflix-action" target="_blank" href="#">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <a id="modal-download-btn" class="btn-modal-action" target="_blank" href="#">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download
-          </a>
-          <a id="modal-trailer-btn" class="btn-netflix-action" target="_blank" href="#">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
-            Trailer
           </a>
         </div>
       </div>
 
-      <!-- Modal Body (Two-Column Netflix Layout) -->
-      <div class="netflix-modal-body">
-        <div class="modal-body-left">
-          <div class="modal-match-meta">
-            <span class="green-match" id="modal-match">99% Cocok</span>
-            <span class="year-val" id="modal-release-year">2026</span>
-            <span class="age-badge" id="modal-age">17+</span>
-            <span class="hd-badge">Ultra HD 4K</span>
+      <!-- Anime Episode Grid Selector (Shown only when watching Anime) -->
+      <div class="modal-anime-box hidden" id="modal-anime-box">
+        <div class="anime-box-header">
+          <div class="anime-box-title">
+            <span class="accent-dot-cyan"></span>
+            <h4>Pilih Episode Anime</h4>
+            <span class="ep-badge-count" id="modal-anime-count">0 Episode</span>
           </div>
-
-          <h2 class="modal-film-title" id="modal-title">-</h2>
-          <p class="modal-film-synopsis" id="modal-synopsis">-</p>
+          <div class="anime-ep-nav-btns">
+            <button class="btn-anime-nav" id="btn-anime-prev">&larr; Ep Sebelumnya</button>
+            <button class="btn-anime-nav" id="btn-anime-next">Ep Selanjutnya &rarr;</button>
+          </div>
         </div>
 
-        <div class="modal-body-right">
-          <div class="metadata-row">
-            <span class="meta-label">Pemeran:</span>
-            <span class="meta-value" id="modal-cast">-</span>
+        <!-- Episode Button Grid (Ep 1, Ep 2, Ep 3...) -->
+        <div class="anime-episodes-scroller" id="modal-anime-ep-scroller"></div>
+
+        <!-- Anime Download Options Container -->
+        <div class="anime-download-table hidden" id="modal-anime-downloads"></div>
+      </div>
+
+      <!-- Series Season & Episode Selector (Shown only when watching TV Series) -->
+      <div class="modal-series-box hidden" id="modal-series-box">
+        <div class="series-box-header">
+          <div class="series-box-title">
+            <span class="accent-dot-emerald"></span>
+            <h4>Pilih Season & Episode</h4>
           </div>
-          <div class="metadata-row">
-            <span class="meta-label">Sutradara:</span>
-            <span class="meta-value" id="modal-director">-</span>
+          <div class="series-controls">
+            <select class="series-season-dropdown" id="series-season-select" aria-label="Pilih Musim">
+              <!-- Dynamically populated with Season 1, Season 2... -->
+            </select>
+            <span class="ep-badge-count ep-badge-emerald" id="modal-series-count">0 Episode</span>
           </div>
-          <div class="metadata-row">
-            <span class="meta-label">Genre:</span>
-            <span class="meta-value" id="modal-genres">-</span>
+        </div>
+
+        <!-- Episode Button Grid (Ep 1, Ep 2, Ep 3...) -->
+        <div class="series-episodes-scroller" id="modal-series-ep-scroller"></div>
+      </div>
+
+      <!-- Modal Metadata (2 Column Layout) -->
+      <div class="modal-info-grid">
+        <div class="modal-info-left">
+          <div class="modal-meta-pills">
+            <span class="pill-imdb" id="modal-imdb">★ 8.5</span>
+            <span class="pill-quality" id="modal-quality">HD 1080p</span>
+            <span class="pill-year" id="modal-release-year">2026</span>
+            <span class="pill-match" id="modal-type-badge">SUB INDO</span>
           </div>
-          <div class="metadata-row">
-            <span class="meta-label">Negara:</span>
-            <span class="meta-value" id="modal-country">-</span>
+
+          <h2 class="modal-title-text" id="modal-title">-</h2>
+          <p class="modal-synopsis-text" id="modal-synopsis">-</p>
+        </div>
+
+        <div class="modal-info-right">
+          <div class="info-row" id="row-cast">
+            <span class="info-label">Pemeran/Karakter:</span>
+            <span class="info-val" id="modal-cast">-</span>
           </div>
-          <div class="metadata-row">
-            <span class="meta-label">Subtitle:</span>
-            <span class="meta-value" id="modal-subtitle">-</span>
+          <div class="info-row" id="row-director">
+            <span class="info-label">Sutradara/Studio:</span>
+            <span class="info-val" id="modal-director">-</span>
           </div>
-          <div class="metadata-row">
-            <span class="meta-label">IMDb Rating:</span>
-            <span class="meta-value" id="modal-imdb" style="color: #ffb703; font-weight: 700;">★ -</span>
+          <div class="info-row" id="row-genres">
+            <span class="info-label">Genre:</span>
+            <span class="info-val" id="modal-genres">-</span>
+          </div>
+          <div class="info-row" id="row-country">
+            <span class="info-label">Negara / Musim:</span>
+            <span class="info-val" id="modal-country">-</span>
+          </div>
+          <div class="info-row" id="row-subtitle">
+            <span class="info-label">Subtitle:</span>
+            <span class="info-val" id="modal-subtitle">Bahasa Indonesia</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Netflix Footer -->
-  <footer class="netflix-footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <span class="footer-logo">CINEFLIX</span>
-        <p class="footer-desc">Platform streaming film terlengkap dan gratis dengan pengalaman antarmuka ala Netflix. Data disinkronkan secara real-time dari katalog LK21.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#">Tanya Jawab (FAQ)</a>
-        <a href="#">Pusat Bantuan</a>
-        <a href="#">Ketentuan Penggunaan</a>
-        <a href="#">Kebijakan Privasi</a>
-      </div>
-      <p class="copyright">© 2026 CineFlix Inc. Hanya untuk tujuan edukasi & portofolio scraper.</p>
+  <!-- Surprise Me (Unified Shuffle) Modal -->
+  <div class="shuffle-overlay hidden" id="shuffle-overlay">
+    <div class="shuffle-box">
+      <div class="shuffle-big-dice">🎲</div>
+      <h3 class="shuffle-title">Bingung Mau Nonton Apa?</h3>
+      <p class="shuffle-status" id="shuffle-status">Mencari tayangan terbaik dengan rating tinggi...</p>
+      <div class="shuffle-movie-preview" id="shuffle-movie-preview">Mengocok tontonan...</div>
     </div>
-  <!-- Netflix Interactive Toast Notification -->
-  <div class="netflix-toast" id="netflix-toast"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="idlix-toast" id="netflix-toast"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-lockup">
+          <span class="footer-logo">SOBATFILM <span style="color:#00f0ff;">+ANIME</span> <span style="color:#10b981;">+SERIES</span></span>
+          <p class="footer-desc">
+            SOBATFILM, ANIME & SERIES adalah portal hiburan streaming terlengkap di Indonesia yang menggabungkan film bioskop LK21, serial anime Samehadaku, dan TV Series/Drama Korea NontonDrama dalam satu tempat.
+          </p>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Kategori</h4>
+          <a href="#" onclick="loadCategoryGrid('Film Bioskop Terbaru', '/api/movies/latest?page=1')">Film Terbaru</a>
+          <a href="#" onclick="loadSeriesGrid('Series & Drama Korea Terbaru', '/api/series/latest?page=1')">Series & Drakor</a>
+          <a href="#" onclick="loadAnimeGrid('Semua Episode Anime Terbaru', '/api/anime/latest?page=1')">Anime Sub Indo</a>
+          <a href="#" onclick="loadSeriesGrid('Drama Asia & Korea Populer', '/api/series/asian?page=1')">Drama Asia (Drakor)</a>
+          <a href="#" onclick="loadAnimeGrid('Katalog Serial Anime Lengkap', '/api/anime/series?page=1&order=popular')">Katalog Anime Series</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Informasi</h4>
+          <a href="#">FAQ / Tanya Jawab</a>
+          <a href="#">Lapor Link Rusak</a>
+          <a href="#">Ketentuan Layanan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SOBATFILM & ANIME. Dibuat khusus untuk portofolio & edukasi.</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
